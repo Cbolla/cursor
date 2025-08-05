@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Sushi - Restaurante Japonês</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🌸 Sakura Sushi</h1>
+            </div>
+            <nav class="nav-buttons">
+                <button id="clientBtn" class="nav-btn active">Cliente</button>
+                <button id="kitchenBtn" class="nav-btn">Cozinha</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Área do Cliente -->
+    <main id="clientArea" class="client-area">
+        <div class="container">
+            <!-- Categorias do Menu -->
+            <section class="menu-categories">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="combinados">Combinados</button>
+                    <button class="category-tab" data-category="sashimis">Sashimis</button>
+                    <button class="category-tab" data-category="temakis">Temakis</button>
+                    <button class="category-tab" data-category="entradas">Entradas</button>
+                    <button class="category-tab" data-category="bebidas">Bebidas</button>
+                    <button class="category-tab" data-category="sobremesas">Sobremesas</button>
+                </div>
+            </section>
+
+            <!-- Menu Items -->
+            <section class="menu-items" id="menuItems">
+                <!-- Items serão carregados dinamicamente -->
+            </section>
+
+            <!-- Carrinho Lateral -->
+            <div class="cart-sidebar" id="cartSidebar">
+                <div class="cart-header">
+                    <h3>🛒 Seu Pedido</h3>
+                    <button class="close-cart" id="closeCart">×</button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <!-- Items do carrinho -->
+                </div>
+                <div class="cart-total">
+                    <p>Total: R$ <span id="cartTotal">0,00</span></p>
+                </div>
+                <div class="cart-form">
+                    <input type="text" id="tableNumber" placeholder="Número da Mesa ou Nome" required>
+                    <textarea id="observations" placeholder="Observações (opcional)"></textarea>
+                    <button class="order-btn" id="finishOrder">Enviar Pedido</button>
+                </div>
+            </div>
+
+            <!-- Botão do Carrinho -->
+            <button class="cart-float-btn" id="cartBtn">
+                🛒 <span id="cartCount">0</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Área da Cozinha -->
+    <main id="kitchenArea" class="kitchen-area" style="display: none;">
+        <div class="container">
+            <div class="kitchen-header">
+                <h2>🍣 Painel da Cozinha</h2>
+                <div class="orders-stats">
+                    <span>Pedidos Pendentes: <strong id="pendingCount">0</strong></span>
+                </div>
+            </div>
+            
+            <div class="orders-grid" id="ordersGrid">
+                <!-- Pedidos serão carregados dinamicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <h3>Pedido Enviado!</h3>
+            <p>Seu pedido foi enviado para a cozinha com sucesso!</p>
+            <button class="btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
